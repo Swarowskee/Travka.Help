@@ -1,0 +1,176 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="category-products">
+    <div class="category-header">
+        <a href="{% url 'categories' %}" class="back-link">← Все категории</a>
+        <div class="category-icon-large">{{ category.icon }}</div>
+        <h1 class="category-title">{{ category.name }}</h1>
+        <p class="category-description">{{ category.description|default:"Выберите растения из этой категории" }}</p>
+    </div>
+
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-icon">{{ product.icon }}</div>
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-description">{{ product.description|truncatewords:15 }}</p>
+            <div class="product-price">{{ product.price }} ₽</div>
+            <button class="buy-btn">Заказать</button>
+        </div>
+        {% empty %}
+        <div class="empty-products">
+            <div class="empty-icon">🌱</div>
+            <h3>В этой категории пока нет товаров</h3>
+            <p>Загляните позже - мы постоянно пополняем ассортимент!</p>
+            <a href="{% url 'catalog' %}" class="back-to-catalog">Смотреть все товары</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .category-products {
+        padding: 40px 0;
+        background: linear-gradient(135deg, #f1f8e9, #fff);
+        min-height: 100vh;
+    }
+
+    .category-header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding-bottom: 30px;
+        border-bottom: 2px solid #c8e6c9;
+        position: relative;
+    }
+
+    .back-link {
+        position: absolute;
+        left: 20px;
+        top: 0;
+        color: #43a047;
+        text-decoration: none;
+    }
+
+        .back-link:hover {
+            color: #2e7d32;
+            transform: translateX(-5px);
+            display: inline-block;
+        }
+
+    .category-icon-large {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .category-title {
+        font-size: 2.5rem;
+        color: #2e7d32;
+    }
+
+    .category-description {
+        font-size: 1.1rem;
+        color: #558b2f;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .product-card {
+        background: white;
+        padding: 30px 25px;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid #c8e6c9;
+        transition: transform 0.3s;
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(67,160,71,0.15);
+            border-color: #43a047;
+        }
+
+    .product-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .product-name {
+        font-size: 1.3rem;
+        color: #2e7d32;
+        margin-bottom: 10px;
+    }
+
+    .product-description {
+        color: #558b2f;
+        margin-bottom: 15px;
+    }
+
+    .product-price {
+        font-size: 1.5rem;
+        color: #43a047;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .buy-btn {
+        background: linear-gradient(135deg, #43a047, #2e7d32);
+        color: white;
+        border: none;
+        padding: 12px 35px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67,160,71,0.3);
+        }
+
+    .empty-products {
+        text-align: center;
+        padding: 60px;
+        grid-column: 1/-1;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    .back-to-catalog {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #43a047, #2e7d32);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .category-title {
+            font-size: 2rem;
+        }
+
+        .products-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .back-link {
+            position: static;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,322 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="agro-video-container">
+    <div class="video-header">
+        <h1 class="brand-name">🎬 Видео-галерея Travka.Help</h1>
+        <p class="tagline">Погрузитесь в мир садоводства с нашими эксклюзивными видеоуроками</p>
+    </div>
+
+    <div class="video-intro">
+        <p class="intro-text">
+            В нашей видео-галерее вы найдете полезные советы по выращиванию растений,
+            профессиональные рекомендации по уходу за садом и обзоры лучших сортов.
+            Каждое видео — это источник вдохновения для создания вашего идеального сада.
+        </p>
+    </div>
+
+    <div class="video-grid">
+        <!-- Первое видео: Посадка роз -->
+        <div class="video-card">
+            <div class="video-card-header">
+                <h3>🌹 Как правильно сажать розы весной</h3>
+            </div>
+            <div class="video-wrapper">
+                <iframe width="100%"
+                        height="400"
+                        src="https://rutube.ru/embed/82dbfb59204198e78646f3e173d39dd2/"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                </iframe>
+            </div>
+            <div class="video-info">
+                <p>
+                    Подробная инструкция по посадке роз весной. Узнайте, как выбрать место,
+                    подготовить почву и правильно посадить саженцы для обильного цветения.
+                    В видео представлены основные ошибки начинающих садоводов и способы их избежать.
+                </p>
+                <div class="video-meta">
+                    <span>⏱️ Источник: RuTube</span>
+                    <span>🌿 Тема: Садоводство</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Второе видео: Выращивание томатов -->
+        <div class="video-card">
+            <div class="video-card-header">
+                <h3>🍅 Выращивание томатов в открытом грунте</h3>
+            </div>
+            <div class="video-wrapper">
+                <iframe width="100%"
+                        height="400"
+                        src="https://rutube.ru/embed/8af2ddeaf89992e85ac95da2b9eb0c52/"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                </iframe>
+            </div>
+            <div class="video-info">
+                <p>
+                    Секреты получения богатого урожая томатов. От выбора сорта до сбора плодов —
+                    все этапы выращивания помидоров в открытом грунте. Узнайте о правильном поливе,
+                    подкормке и формировании кустов для максимальной урожайности.
+                </p>
+                <div class="video-meta">
+                    <span>⏱️ Источник: RuTube</span>
+                    <span>🌿 Тема: Овощеводство</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="agro-features">
+        <div class="feature-box">
+            <h4 class="feature-title">🌿 Почему стоит смотреть наши видео?</h4>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <p>Узнавайте о новых сортах растений первыми</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <p>Получайте профессиональные советы агрономов</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <p>Смотрите, как правильно ухаживать за растениями</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <p>Вдохновляйтесь идеями для ландшафтного дизайна</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .agro-video-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .video-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .brand-name {
+        font-size: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 2px;
+        color: #2e7d32;
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .tagline {
+        font-size: 1.3rem;
+        color: #558b2f;
+        font-style: italic;
+        letter-spacing: 1px;
+        line-height: 1.4;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .video-intro {
+        max-width: 800px;
+        margin: 0 auto 40px;
+        text-align: center;
+    }
+
+    .intro-text {
+        font-size: 1.1rem;
+        color: #33691e;
+        line-height: 1.7;
+        padding: 20px;
+        background: #f1f8e9;
+        border-radius: 15px;
+        border-left: 4px solid #43a047;
+    }
+
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .video-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #c8e6c9;
+    }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(67,160,71,0.15);
+        }
+
+    .video-card-header {
+        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+        color: white;
+        padding: 20px 25px;
+    }
+
+        .video-card-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+    .video-wrapper {
+        background: #000;
+        position: relative;
+        padding-bottom: 56.25%; /* Соотношение сторон 16:9 */
+        height: 0;
+        overflow: hidden;
+    }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+    .video-info {
+        padding: 25px;
+    }
+
+        .video-info p {
+            color: #33691e;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+    .video-meta {
+        display: flex;
+        gap: 25px;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #c8e6c9;
+        color: #558b2f;
+        font-size: 0.95rem;
+        flex-wrap: wrap;
+    }
+
+    .agro-features {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        border: 1px solid #c8e6c9;
+        margin-top: 40px;
+    }
+
+    .feature-box {
+        text-align: center;
+    }
+
+    .feature-title {
+        font-size: 1.5rem;
+        color: #2e7d32;
+        font-weight: 400;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+        line-height: 1.3;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 18px;
+        background: #f1f8e9;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        text-align: left;
+    }
+
+        .feature-item:hover {
+            background: #e8f5e9;
+            transform: translateY(-2px);
+        }
+
+    .feature-icon {
+        font-size: 1.2rem;
+        color: #43a047;
+        flex-shrink: 0;
+    }
+
+    .feature-item p {
+        margin: 0;
+        color: #33691e;
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+        .video-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .agro-video-container {
+            padding: 20px;
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+        }
+
+        .intro-text {
+            font-size: 1rem;
+            padding: 15px;
+        }
+
+        .video-meta {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .video-card-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .video-info p {
+            font-size: 1rem;
+            text-align: left;
+        }
+    }
+</style>
+{% endblock %}

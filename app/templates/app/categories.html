@@ -1,0 +1,134 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="agro-categories">
+    <div class="categories-header">
+        <h1 class="categories-title">🌿 Категории растений</h1>
+        <p class="categories-subtitle">Выберите категорию для просмотра товаров</p>
+    </div>
+
+    <div class="categories-grid">
+        {% for category in categories %}
+        <a href="{% url 'category_products' category.slug %}" class="category-card">
+            <div class="category-icon">{{ category.icon }}</div>
+            <h3 class="category-name">{{ category.name }}</h3>
+            <p class="category-description">{{ category.description|default:"Выберите растения из этой категории" }}</p>
+            <div class="category-count">{{ category.products.count }} товаров</div>
+        </a>
+        {% empty %}
+        <div class="no-categories">
+            <div class="no-categories-icon">🌱</div>
+            <h3>Категории пока не добавлены</h3>
+            <p>Зайдите в админ-панель, чтобы добавить категории и товары.</p>
+            {% if user.is_superuser %}
+            <a href="/admin/app/category/add/" class="admin-add-btn">➕ Добавить категорию</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .agro-categories {
+        padding: 40px 0;
+        background: linear-gradient(135deg, #f1f8e9, #fff);
+        min-height: 100vh;
+    }
+
+    .categories-header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding-bottom: 30px;
+        border-bottom: 2px solid #c8e6c9;
+    }
+
+    .categories-title {
+        font-size: 2.8rem;
+        font-weight: 300;
+        color: #2e7d32;
+    }
+
+    .categories-subtitle {
+        font-size: 1.1rem;
+        color: #558b2f;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .category-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid #c8e6c9;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: block;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(67,160,71,0.15);
+            border-color: #43a047;
+        }
+
+    .category-icon {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+    }
+
+    .category-name {
+        font-size: 1.6rem;
+        color: #2e7d32;
+        margin-bottom: 10px;
+    }
+
+    .category-description {
+        color: #558b2f;
+        margin-bottom: 15px;
+    }
+
+    .category-count {
+        display: inline-block;
+        padding: 5px 15px;
+        background: #f1f8e9;
+        color: #43a047;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+
+    .no-categories {
+        text-align: center;
+        padding: 60px;
+        grid-column: 1/-1;
+    }
+
+    .admin-add-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #43a047, #2e7d32);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .categories-title {
+            font-size: 2rem;
+        }
+
+        .categories-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

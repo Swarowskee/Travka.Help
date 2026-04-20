@@ -1,0 +1,582 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="agro-carousel">
+    <div id="agroCarousel" class="carousel-container">
+        <div class="carousel-track">
+            <!-- Слайд 1 -->
+            <div class="carousel-slide active">
+                <img src="{% static 'app/content/carousel1.jpg' %}" alt="Весенняя посадка" class="slide-image">
+                <div class="slide-content">
+                    <h2 class="slide-title">Весенняя посадка 2025</h2>
+                    <p class="slide-description">Лучшие сорта для вашего сада и огорода</p>
+                    <a href="/catalog" class="slide-btn">Выбрать растения</a>
+                </div>
+            </div>
+
+            <!-- Слайд 2 -->
+            <div class="carousel-slide">
+                <img src="{% static 'app/content/carousel2.jpg' %}" alt="Цветущий сад" class="slide-image">
+                <div class="slide-content">
+                    <h2 class="slide-title">Цветущий сад</h2>
+                    <p class="slide-description">Создайте райский уголок у себя на участке</p>
+                    <a href="/catalog" class="slide-btn">Выбрать цветы</a>
+                </div>
+            </div>
+
+            <!-- Слайд 3 -->
+            <div class="carousel-slide">
+                <img src="{% static 'app/content/carousel3.jpg' %}" alt="Свежий урожай" class="slide-image">
+                <div class="slide-content">
+                    <h2 class="slide-title">Свежий урожай</h2>
+                    <p class="slide-description">Выращивайте вкусные и полезные овощи</p>
+                    <a href="/catalog" class="slide-btn">Выбрать семена</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки навигации -->
+        <button class="carousel-btn prev-btn">‹</button>
+        <button class="carousel-btn next-btn">›</button>
+
+        <!-- Индикаторы -->
+        <div class="carousel-indicators">
+            <button class="indicator active"></button>
+            <button class="indicator"></button>
+            <button class="indicator"></button>
+        </div>
+    </div>
+</div>
+
+<div class="agro-home">
+    <div class="page-header">
+        <h1 class="brand-name">🌿 Travka.Help</h1>
+        <p class="tagline">Помощь в уходе за растениями</p>
+        <p><a href="/catalog" class="btn-agro btn-large">Открыть каталог »</a></p>
+    </div>
+
+    <div class="agro-features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h4>Популярные растения</h4>
+                <p>Откройте для себя самые востребованные сорта для вашего региона</p>
+                <p><a class="btn-agro-outline" href="/categories">Смотреть категории »</a></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🆕</div>
+                <h4>Новые поступления</h4>
+                <p>Самые свежие сорта и гибриды уже в нашем каталоге</p>
+                <p><a class="btn-agro-outline" href="/catalog">Смотреть новинки »</a></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h4>Акции и скидки</h4>
+                <p>Специальные предложения для постоянных покупателей</p>
+                <p><a class="btn-agro-outline" href="/catalog">Узнать об акциях »</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="agro-blog-preview">
+        <div class="section-header">
+            <h2>Последние статьи о растениях</h2>
+            <p>Читайте полезные советы от опытных агрономов</p>
+        </div>
+        <div class="blog-preview-grid">
+            {% for post in latest_posts %}
+            <div class="blog-preview-card">
+                <div class="blog-preview-placeholder">🌱</div>
+                <div class="blog-preview-content">
+                    <h4><a href="{% url 'blogpost' post.id %}">{{ post.title }}</a></h4>
+                    <p class="blog-date">{{ post.posted|date:"d.m.Y" }}</p>
+                    <p>{{ post.description|truncatewords:20 }}</p>
+                    <a href="{% url 'blogpost' post.id %}" class="read-more">Читать дальше →</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-posts">
+                <p>📝 Статьи появятся скоро. <a href="/admin">Добавить первую статью</a></p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="blog-link-center"><a href="/blog" class="btn-agro-outline">Все статьи блога »</a></div>
+    </div>
+
+    <div class="agro-cta">
+        <div class="cta-content">
+            <h2>Готовы создать свой сад мечты?</h2>
+            <p>Подпишитесь на нашу рассылку и получите скидку 10% на первый заказ</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Введите ваш email" required class="newsletter-input">
+                <button type="submit" class="newsletter-btn">Подписаться</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .agro-carousel {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto 50px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .carousel-container {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-slide {
+        min-width: 100%;
+        position: relative;
+    }
+
+    .slide-image {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        filter: brightness(0.7);
+    }
+
+    .slide-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        z-index: 2;
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .slide-title {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .slide-description {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    }
+
+    .slide-btn {
+        display: inline-block;
+        padding: 12px 35px;
+        background: #43a047;
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        transition: all 0.3s;
+        font-weight: bold;
+    }
+
+        .slide-btn:hover {
+            background: transparent;
+            border: 2px solid white;
+            transform: translateY(-3px);
+        }
+
+    .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.5);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 2rem;
+        cursor: pointer;
+        z-index: 3;
+        transition: all 0.3s;
+    }
+
+        .carousel-btn:hover {
+            background: rgba(0,0,0,0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+    .prev-btn {
+        left: 20px;
+    }
+
+    .next-btn {
+        right: 20px;
+    }
+
+    .carousel-indicators {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+    }
+
+    .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.5);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+        .indicator.active {
+            background: #43a047;
+            transform: scale(1.2);
+        }
+
+        .indicator:hover {
+            background: #43a047;
+        }
+
+    /* Остальные стили остаются без изменений */
+    .agro-home {
+        padding: 40px 0;
+        background: linear-gradient(135deg, #f1f8e9 0%, #ffffff 100%);
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .brand-name {
+        font-size: 3.5rem;
+        color: #2e7d32;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+    }
+
+    .tagline {
+        font-size: 1.4rem;
+        color: #558b2f;
+        font-style: italic;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid #c8e6c9;
+        transition: transform 0.3s;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(67,160,71,0.15);
+        }
+
+    .feature-icon {
+        font-size: 2.8rem;
+        color: #43a047;
+    }
+
+    .feature-card h4 {
+        font-size: 1.4rem;
+        color: #2e7d32;
+        margin-bottom: 15px;
+    }
+
+    .btn-agro {
+        display: inline-block;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #43a047, #2e7d32);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        transition: all 0.3s;
+    }
+
+        .btn-agro:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67,160,71,0.4);
+        }
+
+    .btn-agro-outline {
+        display: inline-block;
+        padding: 10px 25px;
+        background: transparent;
+        color: #43a047;
+        text-decoration: none;
+        border-radius: 25px;
+        border: 2px solid #43a047;
+        transition: all 0.3s;
+    }
+
+        .btn-agro-outline:hover {
+            background: #43a047;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-large {
+        padding: 15px 50px;
+        font-size: 1.2rem;
+    }
+
+    .agro-blog-preview {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+        padding: 0 20px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+    .blog-preview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+    }
+
+    .blog-preview-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid #c8e6c9;
+        transition: transform 0.3s;
+    }
+
+        .blog-preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(67,160,71,0.15);
+        }
+
+    .blog-preview-placeholder {
+        height: 200px;
+        background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+    }
+
+    .blog-preview-content {
+        padding: 25px;
+    }
+
+        .blog-preview-content h4 a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+            .blog-preview-content h4 a:hover {
+                color: #43a047;
+            }
+
+    .blog-date {
+        color: #888;
+        margin-bottom: 10px;
+    }
+
+    .read-more {
+        color: #43a047;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .no-posts {
+        text-align: center;
+        padding: 40px;
+        color: #558b2f;
+        grid-column: 1/-1;
+    }
+
+    .agro-cta {
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        padding: 70px 20px;
+        text-align: center;
+        border-radius: 15px;
+        max-width: 1200px;
+        margin: 0 auto;
+        color: white;
+    }
+
+    .cta-content h2 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+
+    .newsletter-form {
+        display: flex;
+        max-width: 500px;
+        margin: 0 auto;
+        gap: 10px;
+    }
+
+    .newsletter-input {
+        flex: 1;
+        padding: 14px 20px;
+        border-radius: 30px;
+        border: none;
+        outline: none;
+    }
+
+    .newsletter-btn {
+        padding: 14px 35px;
+        background: #43a047;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .newsletter-btn:hover {
+            background: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+    @media (max-width: 768px) {
+        .brand-name {
+            font-size: 2rem;
+        }
+
+        .slide-title {
+            font-size: 1.8rem;
+        }
+
+        .slide-description {
+            font-size: 1rem;
+        }
+
+        .slide-image {
+            height: 350px;
+        }
+
+        .features-grid,
+        .blog-preview-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .newsletter-form {
+            flex-direction: column;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const track = document.querySelector('.carousel-track');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        let autoplayInterval;
+
+        function updateCarousel() {
+            if (!track) return;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            if (totalSlides > 0) {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }
+        }
+
+        function prevSlide() {
+            if (totalSlides > 0) {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            }
+        }
+
+        function startAutoplay() {
+            if (autoplayInterval) clearInterval(autoplayInterval);
+            autoplayInterval = setInterval(nextSlide, 5000);
+        }
+
+        if (prevBtn && totalSlides > 0) {
+            prevBtn.onclick = function() {
+                clearInterval(autoplayInterval);
+                prevSlide();
+                startAutoplay();
+            };
+        }
+
+        if (nextBtn && totalSlides > 0) {
+            nextBtn.onclick = function() {
+                clearInterval(autoplayInterval);
+                nextSlide();
+                startAutoplay();
+            };
+        }
+
+        if (indicators.length > 0 && totalSlides > 0) {
+            indicators.forEach(function(indicator, index) {
+                indicator.onclick = function() {
+                    clearInterval(autoplayInterval);
+                    currentSlide = index;
+                    updateCarousel();
+                    startAutoplay();
+                };
+            });
+        }
+
+        startAutoplay();
+
+        const container = document.querySelector('.carousel-container');
+        if (container) {
+            container.addEventListener('mouseenter', function() {
+                clearInterval(autoplayInterval);
+            });
+            container.addEventListener('mouseleave', function() {
+                startAutoplay();
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,223 @@
+[
+  {
+    "model": "app.product",
+    "pk": 1,
+    "fields": {
+      "name": "Роза 'Королева сада'",
+      "category": 1,
+      "description": "Чайно-гибридная роза с крупными ароматными цветами. Цветет все лето до заморозков.",
+      "price": "590.00",
+      "icon": "🌹",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 2,
+    "fields": {
+      "name": "Пион 'Сара Бернар'",
+      "category": 1,
+      "description": "Махровый пион нежно-розового цвета с приятным ароматом.",
+      "price": "450.00",
+      "icon": "🌸",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 3,
+    "fields": {
+      "name": "Тюльпан 'Парад'",
+      "category": 1,
+      "description": "Крупные красные цветы с желтой каймой. Высота 50-60 см.",
+      "price": "320.00",
+      "icon": "🌷",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 4,
+    "fields": {
+      "name": "Томат 'Черри сладкий'",
+      "category": 2,
+      "description": "Урожайный сорт черри-томатов с очень сладкими плодами.",
+      "price": "350.00",
+      "icon": "🍅",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 5,
+    "fields": {
+      "name": "Огурец 'Зозуля'",
+      "category": 2,
+      "description": "Раннеспелый сорт огурцов для салатов и засолки.",
+      "price": "280.00",
+      "icon": "🥒",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 6,
+    "fields": {
+      "name": "Перец сладкий 'Калифорнийское чудо'",
+      "category": 2,
+      "description": "Крупный сладкий перец красного цвета.",
+      "price": "290.00",
+      "icon": "🫑",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 7,
+    "fields": {
+      "name": "Клубника 'Виктория'",
+      "category": 3,
+      "description": "Крупноплодная ремонтантная клубника с очень сладкими ягодами.",
+      "price": "420.00",
+      "icon": "🍓",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 8,
+    "fields": {
+      "name": "Малина 'Гигант'",
+      "category": 3,
+      "description": "Крупная сладкая малина с высоким урожаем.",
+      "price": "390.00",
+      "icon": "🍇",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 9,
+    "fields": {
+      "name": "Смородина черная 'Добрыня'",
+      "category": 3,
+      "description": "Крупноплодная черная смородина с очень сладкими ягодами.",
+      "price": "350.00",
+      "icon": "🫐",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 10,
+    "fields": {
+      "name": "Базилик 'Фиолетовый'",
+      "category": 4,
+      "description": "Ароматный фиолетовый базилик для салатов, соусов и украшения блюд.",
+      "price": "180.00",
+      "icon": "🌿",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 11,
+    "fields": {
+      "name": "Розмарин 'Лекарственный'",
+      "category": 4,
+      "description": "Пряное растение с сильным ароматом.",
+      "price": "250.00",
+      "icon": "🌱",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 12,
+    "fields": {
+      "name": "Мята перечная",
+      "category": 4,
+      "description": "Ароматная мята для чая, десертов и освежающих напитков.",
+      "price": "150.00",
+      "icon": "🍃",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 13,
+    "fields": {
+      "name": "Туя западная 'Смарагд'",
+      "category": 5,
+      "description": "Вечнозеленое хвойное растение для живой изгороди.",
+      "price": "890.00",
+      "icon": "🌲",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 14,
+    "fields": {
+      "name": "Можжевельник 'Стрикта'",
+      "category": 5,
+      "description": "Колоновидный можжевельник с голубоватой хвоей.",
+      "price": "750.00",
+      "icon": "🌳",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 15,
+    "fields": {
+      "name": "Яблоня 'Антоновка'",
+      "category": 6,
+      "description": "Зимний сорт яблони с ароматными кисло-сладкими плодами.",
+      "price": "1200.00",
+      "icon": "🍎",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 16,
+    "fields": {
+      "name": "Груша 'Лада'",
+      "category": 6,
+      "description": "Летний сорт груши с очень сладкими сочными плодами.",
+      "price": "1100.00",
+      "icon": "🍐",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "app.product",
+    "pk": 17,
+    "fields": {
+      "name": "Слива 'Венгерка'",
+      "category": 6,
+      "description": "Сорт сливы для компотов, варенья и чернослива.",
+      "price": "950.00",
+      "icon": "🍑",
+      "in_stock": true,
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  }
+]

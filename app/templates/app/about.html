@@ -1,0 +1,186 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+<div class="agro-about">
+    <div class="page-header">
+        <h1 class="brand-name">Travka.Help</h1>
+        <p class="tagline">Помощь в уходе за растениями и газонами</p>
+    </div>
+
+    <div class="about-content">
+        <section class="brand-story">
+            <div class="section-title">
+                <span class="title-decoration"></span>
+                <h2>Наша история</h2>
+                <span class="title-decoration"></span>
+            </div>
+            <div class="story-text">
+                <p>Мы верим, что забота о растениях — это искусство, доступное каждому. Travka.Help создан, чтобы помочь вам создать идеальный сад, газон или огород. Наши эксперты делятся проверенными советами по выращиванию, уходу и защите растений от болезней и вредителей.</p>
+            </div>
+        </section>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h4>Советы по уходу</h4>
+                <p>Профессиональные рекомендации по поливу, подкормке и обрезке</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🐛</div>
+                <h4>Борьба с вредителями</h4>
+                <p>Эффективные методы защиты растений от болезней и насекомых</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h4>Календарь работ</h4>
+                <p>Сезонные работы в саду и огороде по месяцам</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h4>Выбор растений</h4>
+                <p>Помощь в подборе растений для вашего климата и почвы</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .agro-about {
+        padding: 40px 0;
+        background: linear-gradient(135deg, #f0f9e8 0%, #ffffff 100%);
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 60px;
+        padding: 30px 0;
+        border-bottom: 2px solid #c8e6c9;
+    }
+
+    .brand-name {
+        font-size: 3.5rem;
+        font-weight: 300;
+        letter-spacing: 3px;
+        color: #2e7d32;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 1.2rem;
+        color: #558b2f;
+        font-style: italic;
+        letter-spacing: 1px;
+    }
+
+    .about-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .brand-story {
+        margin-bottom: 60px;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #2e7d32;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+    .title-decoration {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #66bb6a, transparent);
+        max-width: 150px;
+    }
+
+    .story-text {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #33691e;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 35px 25px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #e8f5e9;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(46,125,50,0.15);
+        }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        color: #43a047;
+        margin-bottom: 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .feature-card h4 {
+        font-size: 1.3rem;
+        color: #2e7d32;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+
+    .feature-card p {
+        color: #558b2f;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+        .brand-name {
+            font-size: 2.5rem;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .section-title {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .title-decoration {
+            max-width: 100px;
+        }
+    }
+</style>
+{% endblock %}

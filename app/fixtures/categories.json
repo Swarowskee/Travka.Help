@@ -1,0 +1,68 @@
+[
+  {
+    "model": "app.category",
+    "pk": 1,
+    "fields": {
+      "name": "Цветы",
+      "slug": "flowers",
+      "icon": "🌹",
+      "description": "Красивые цветы для вашего сада: розы, пионы, лилии, тюльпаны",
+      "order": 1
+    }
+  },
+  {
+    "model": "app.category",
+    "pk": 2,
+    "fields": {
+      "name": "Овощи",
+      "slug": "vegetables",
+      "icon": "🍅",
+      "description": "Свежие овощи для богатого урожая: томаты, огурцы, перцы, баклажаны",
+      "order": 2
+    }
+  },
+  {
+    "model": "app.category",
+    "pk": 3,
+    "fields": {
+      "name": "Фрукты и ягоды",
+      "slug": "fruits",
+      "icon": "🍓",
+      "description": "Сладкие ягоды и фрукты: клубника, малина, смородина, вишня",
+      "order": 3
+    }
+  },
+  {
+    "model": "app.category",
+    "pk": 4,
+    "fields": {
+      "name": "Травы и пряности",
+      "slug": "herbs",
+      "icon": "🌿",
+      "description": "Ароматные травы: базилик, розмарин, мята, тимьян",
+      "order": 4
+    }
+  },
+  {
+    "model": "app.category",
+    "pk": 5,
+    "fields": {
+      "name": "Хвойные растения",
+      "slug": "conifers",
+      "icon": "🌲",
+      "description": "Вечнозелёные растения: туя, можжевельник, сосна, ель",
+      "order": 5
+    }
+  },
+  {
+    "model": "app.category",
+    "pk": 6,
+    "fields": {
+      "name": "Плодовые деревья",
+      "slug": "fruit_trees",
+      "icon": "🍎",
+      "description": "Плодовые деревья для вашего сада: яблоня, груша, слива, вишня",
+      "order": 6
+    }
+  }
+]

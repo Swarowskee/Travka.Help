@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Travka.Help - Помощь в уходе за растениями{% endblock %}</title>
+    {% load static %}
+    <link rel="icon" href="{% static 'app/favicon.ico' %}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --secondary: #43a047;
+            --light: #f1f8e9;
+            --text: #33691e;
+            --border: #c8e6c9;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .logo:hover {
+                opacity: 0.8;
+            }
+
+        .nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+            .nav-link:hover {
+                background: rgba(67,160,71,0.1);
+                color: var(--secondary);
+            }
+
+        .admin-link {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .auth-section {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .auth-btn {
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: white;
+            transition: 0.3s;
+        }
+
+            .auth-btn:hover {
+                background: var(--secondary);
+                color: white;
+                border-color: var(--secondary);
+            }
+
+        .register {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+            .footer .container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+        .main {
+            min-height: calc(100vh - 200px);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav {
+                justify-content: center;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">🌿 Travka.Help</a>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Главная</a>
+                    <a href="/catalog" class="nav-link">Каталог</a>
+                    <a href="/categories" class="nav-link">Категории</a>
+                    <a href="/blog" class="nav-link">Блог</a>
+                    <a href="/video" class="nav-link">Видео</a>
+                    <a href="/about" class="nav-link">О проекте</a>
+                    <a href="/contact" class="nav-link">Контакты</a>
+                    <a href="/feedback" class="nav-link">Обратная связь</a>
+                    {% if user.is_superuser %}<a href="/newpost" class="nav-link admin-link">➕ Добавить статью</a>{% endif %}
+                </nav>
+                <div class="auth-section">
+                    {% if user.is_authenticated %}
+                    <span style="color: var(--text);">🌱 Привет, {{ user.username }}!</span>
+                    <a href="{% url 'logout' %}" class="auth-btn">Выйти</a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="auth-btn">Войти</a>
+                    <a href="{% url 'registration' %}" class="auth-btn register">Регистрация</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>🌱 &copy; {{ year }} - Travka.Help - Помощь в уходе за растениями</p>
+            <div>
+                {% if user.is_authenticated %}
+                🌿 {{ user.username }}
+                {% else %}
+                🌱 Гость
+                {% endif %}
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
